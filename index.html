@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pakar Diagnosis Komputer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistem Pakar Kerusakan Komputer</h1>
+        <p>Pilih gejala yang dialami perangkat Anda:</p>
+        
+        <div id="symptoms-grid" class="grid-container">
+            </div>
+
+        <button onclick="diagnosa()">Diagnosa Kerusakan</button>
+
+        <div id="result-area" class="result-box" style="display: none;">
+            <h3>Hasil Analisis:</h3>
+            <div id="hasil-kerusakan"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
