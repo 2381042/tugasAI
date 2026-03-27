@@ -3,23 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Pakar Diagnosis Komputer</title>
+    <title>AI Tech Support - Sistem Pakar Komputer</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1>Sistem Pakar Kerusakan Komputer</h1>
-        <p>Pilih gejala yang dialami perangkat Anda:</p>
-        
-        <div id="symptoms-grid" class="grid-container">
+    <div class="app-container">
+        <header>
+            <div class="logo">💻 AI-Tech Expert</div>
+            <div class="status-badge">Online</div>
+        </header>
+
+        <main class="card">
+            <div id="welcome-screen">
+                <h1>Halo, Saya Asisten Diagnosa Anda</h1>
+                <p>Saya akan membantu mendeteksi kerusakan komputer Anda berdasarkan gejala yang Anda alami.</p>
+                <button class="btn-start" onclick="mulaiDiagnosa()">Mulai Konsultasi Sekarang</button>
             </div>
 
-        <button onclick="diagnosa()">Diagnosa Kerusakan</button>
+            <div id="diagnostic-screen" style="display: none;">
+                <div class="progress-wrapper">
+                    <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <p id="question-id">Pertanyaan 1/25</p>
+                <h2 id="question-text">Apakah gejala ini muncul?</h2>
+                <div class="description-box" id="symptom-desc">Deskripsi gejala di sini...</div>
+                
+                <div class="interaction-area">
+                    <button class="btn-action btn-yes" onclick="jawab(true)">✅ YA</button>
+                    <button class="btn-action btn-no" onclick="jawab(false)">❌ TIDAK</button>
+                </div>
+            </div>
 
-        <div id="result-area" class="result-box" style="display: none;">
-            <h3>Hasil Analisis:</h3>
-            <div id="hasil-kerusakan"></div>
-        </div>
+            <div id="result-screen" style="display: none;">
+                <div class="success-icon">🔍</div>
+                <h2>Analisis Selesai</h2>
+                <p>Berdasarkan data yang Anda berikan, berikut adalah kemungkinan kerusakannya:</p>
+                <div id="result-list"></div>
+                <button class="btn-reset" onclick="resetDiagnosa()">Konsultasi Ulang</button>
+            </div>
+        </main>
+
+        <footer>
+            Built by Gior • Universitas Advent Indonesia
+        </footer>
     </div>
 
     <script src="script.js"></script>
